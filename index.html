@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Expense Tracker</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="container">
+    <h1>💰 Expense Tracker</h1>
+
+    <!-- Summary Cards -->
+    <div class="summary">
+      <div class="card income">Income: ₹<span id="income">0</span></div>
+      <div class="card expense">Expense: ₹<span id="expense">0</span></div>
+      <div class="card balance">Balance: ₹<span id="balance">0</span></div>
+    </div>
+
+    <!-- Form -->
+    <div class="form">
+      <select id="type">
+        <option value="income">Income</option>
+        <option value="expense">Expense</option>
+      </select>
+      <input type="text" id="category" placeholder="Category">
+      <input type="number" id="amount" placeholder="Amount">
+      <input type="date" id="date">
+      <button onclick="addTransaction()">+ Add</button>
+    </div>
+
+    <!-- Transaction Table -->
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Category</th>
+          <th>Amount</th>
+          <th>Date</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="transaction-list"></tbody>
+    </table>
+
+    <!-- Charts -->
+    <div class="charts">
+      <canvas id="pieChart"></canvas>
+      <canvas id="barChart"></canvas>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
